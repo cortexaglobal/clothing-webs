@@ -17,7 +17,7 @@ This repository contains multiple website demos created for clothing and apparel
 ```text
 clothing-webs/
 ├── README.md
-└── kalakruti-boutique-surat/
+└── kalakrutiboutiquesurat/
     └── index.html
 ```
 
