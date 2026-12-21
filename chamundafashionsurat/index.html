@@ -136,6 +136,22 @@ nav.main a:hover{color:var(--gold)}
 .drawer-actions{display:grid;gap:10px;margin-top:26px}
 .drawer-actions .btn{width:100%;min-height:52px;font-size:15px}
 .drawer-actions .btn-outline{background:#fff}
+.drawer-actions .btn-admin-login{background:#fff;border-color:var(--purple);color:var(--purple)}
+.drawer-actions .btn-admin-login:hover{background:var(--purple);color:#fff}
+.drawer-actions .btn-admin-login svg{width:18px;height:18px}
+/* drawer action icons: solid/clear white glyphs, square and non-shrinking so
+   they stay instantly recognizable at actual mobile size */
+.drawer-actions .btn svg.drawer-btn-icon{width:23px;height:23px;min-width:23px;flex:0 0 auto;aspect-ratio:1/1}
+.drawer-actions .btn-call{color:#fff}
+.drawer-actions .btn-directions{color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,#188038 0%,#1a73e8 100%);
+  box-shadow:0 10px 24px rgba(26,115,232,.28)}
+.drawer-actions .btn-directions:hover{filter:brightness(1.07)}
+.drawer-actions .btn-instagram{color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,#833ab4 0%,#c13584 35%,#e1306c 62%,#f56040 86%,#f77737 100%);
+  box-shadow:0 10px 24px rgba(225,48,108,.30)}
+.drawer-actions .btn-instagram:hover{filter:brightness(1.07)}
+.drawer-actions .btn:focus-visible{outline:2.5px solid var(--gold2);outline-offset:2px}
 @media (max-width:400px){
   .drawer{padding:22px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .drawer-title{font-size:15px}
@@ -481,11 +497,15 @@ footer ul a:hover{color:#fff}
   <div class="drawer-actions">
     <a class="btn btn-green" target="_blank" rel="noopener"
        href="https://wa.me/917575829363?text=Hello!%20I%20would%20like%20to%20see%20the%20Chamunda%20Fashion%20collection."><svg class="wa-icon" width="24" height="24" viewBox="-0.6 -0.6 25.2 25.2" aria-hidden="true" focusable="false"><path class="wa-b" d="M12 0a12 12 0 0 0-10.3 18.1L0 24l6.1-1.6A12 12 0 1 0 12 0Z"/><path class="wa-h" transform="translate(-1.8 -1.8) scale(1.15)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/></svg><span>WhatsApp to Order</span></a>
-    <a class="btn btn-purple" href="tel:+917575829363">Call Now</a>
-    <a class="btn btn-outline" target="_blank" rel="noopener"
-       href="https://www.google.com/maps/search/?api=1&amp;query=Varachha+Road+Surat+Gujarat">Get Directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn btn-outline" target="_blank" rel="noopener"
-       href="https://www.instagram.com/chamundafashion.surat/">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-purple btn-call" href="tel:+917575829363"><svg class="drawer-btn-icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Call Now</span></a>
+    <a class="btn btn-directions" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&amp;query=Varachha+Road+Surat+Gujarat"><svg class="drawer-btn-icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg><span>Get Directions</span></a>
+    <a class="btn btn-instagram" target="_blank" rel="noopener"
+       href="https://www.instagram.com/chamundafashion.surat/"><svg class="drawer-btn-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#fff" stroke="none"/></svg><span>Instagram</span></a>
+    <button type="button" class="btn btn-admin-login" data-open-admin>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Admin Login
+    </button>
   </div>
 </aside>
 
@@ -1042,12 +1062,17 @@ table.products tr:last-child td{border-bottom:none}
 .chat-summary{background:#fff;border:1.5px dashed var(--gold2);border-radius:15px;padding:15px 17px;font-size:14px;line-height:1.6}
 .chat-summary b{color:var(--purple)}
 .hindi{font-family:"Noto Sans Devanagari",var(--sans)}
-.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,90px);background:var(--purple-deep);color:#fff;border-radius:999px;
-  padding:14px 24px;font-weight:700;font-size:14.5px;z-index:120;box-shadow:0 16px 38px rgba(0,0,0,.3);
-  transition:.3s;max-width:92vw;text-align:center;display:flex;gap:10px;align-items:center}
-.toast.show{transform:translate(-50%,0)}
-.toast svg{width:18px;height:18px;color:#7be2a3;flex:none}
+.toast{position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-12px);opacity:0;visibility:hidden;pointer-events:none;
+  background:var(--purple-deep);color:#fff;border-radius:999px;
+  padding:10px 17px;font-weight:700;font-size:13.5px;line-height:1.2;z-index:130;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);white-space:nowrap;
+  transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;
+  max-width:min(92vw,340px);text-align:center;display:flex;gap:8px;align-items:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;
+  transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.toast svg{width:16px;height:16px;color:#7be2a3;flex:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 
 @media (max-width:1080px){
   .dash-cols,.form-grid{grid-template-columns:1fr}
@@ -1274,6 +1299,64 @@ footer ul a{padding:7px 0}
   .header-in{padding:11px 14px}
   .logo .name{font-size:17px}
 }
+
+/* ================= admin mobile hamburger drawer =================
+   Desktop/tablet admin keeps the existing sidebar untouched.
+   On mobile the same sidebar becomes a slide-in drawer. */
+.admin-burger,.admin-drawer-close{display:none}
+.admin-backdrop{display:none}
+@media (max-width:768px){
+  .admin-shell{grid-template-columns:1fr}
+  .admin-backdrop{display:block;position:fixed;inset:0;z-index:90;
+    background:rgba(42,6,57,.5);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .admin-backdrop.open{opacity:1;pointer-events:auto}
+  .sidebar{position:fixed;top:0;left:0;z-index:95;height:100dvh;
+    width:min(84vw,320px);flex-direction:column;flex-wrap:nowrap;align-items:stretch;
+    gap:6px;padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    transform:translateX(-105%);visibility:hidden;
+    transition:transform .3s ease,visibility 0s linear .3s;
+    box-shadow:18px 0 45px rgba(42,6,57,.3)}
+  .sidebar.open{transform:translateX(0);visibility:visible;
+    transition:transform .3s ease,visibility 0s}
+  .sidebar .brand{border-bottom:1px solid rgba(255,255,255,.12);
+    margin:0 0 16px;padding:2px 52px 18px 10px}
+  .sidebar .brand .name{font-size:18px}
+  .side-label{display:block}
+  .side-link{width:100%;padding:12px;font-size:14.5px;min-height:48px}
+  .side-link .count{display:inline-block}
+  .sidebar .sp{display:block;flex:1;min-height:14px}
+  .admin-profile{display:flex;margin-top:16px}
+  .admin-profile div:last-child{display:block}
+  .admin-drawer-close{display:flex;position:absolute;top:16px;right:16px;
+    width:42px;height:42px;align-items:center;justify-content:center;padding:0;
+    border:1.5px solid rgba(255,255,255,.28);border-radius:12px;
+    background:rgba(255,255,255,.08);color:#fff}
+  .admin-drawer-close svg{width:18px;height:18px}
+  .topbar{flex-wrap:nowrap;padding:11px 14px;gap:11px}
+  .admin-burger{display:flex;width:44px;height:44px;flex:none;align-items:center;
+    justify-content:center;padding:0;background:#fff;border:1.5px solid var(--line);
+    border-radius:12px;color:var(--purple)}
+  .admin-burger svg{width:22px;height:22px}
+  .topbar>div:nth-child(2){min-width:0}
+  .topbar h2{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .crumb{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .topbar-add{display:none}
+  .topbar .btn-sm{padding:9px 13px;flex:none}
+  .admin-content{padding:20px 14px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .page-head{gap:13px;margin-bottom:18px}
+  .page-head .btn{min-height:48px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .two,.price-mode{grid-template-columns:1fr}
+  .form-actions{flex-direction:column}
+  .form-actions .btn{width:100%;flex:none;min-height:52px}
+  .panel{padding:20px 16px}
+  .cat-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){
+  .sidebar,.admin-backdrop{transition:none}
+}
 </style>
 <!-- ================= ADMIN ================= -->
 <div id="adminView">
@@ -1326,7 +1409,11 @@ footer ul a{padding:7px 0}
 
   <!-- dashboard shell -->
   <div id="dashPane" class="admin-shell" style="display:none">
-    <aside class="sidebar" aria-label="Admin navigation">
+    <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true"></div>
+    <aside class="sidebar" id="adminSidebar" aria-label="Admin navigation">
+      <button type="button" class="admin-drawer-close" id="adminDrawerClose" aria-label="Close admin menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
       <div class="brand">
         <div class="name">CHAMUNDA<br>FASHION</div>
         <div class="sub">STORE ADMIN · SURAT</div>
@@ -1366,6 +1453,10 @@ footer ul a{padding:7px 0}
 
     <div class="admin-body">
       <div class="topbar">
+        <button type="button" class="admin-burger" id="adminBurger" aria-label="Open admin menu"
+          aria-controls="adminSidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h11M4 17.5h16"/></svg>
+        </button>
         <div>
           <div class="crumb">Chamunda Fashion · Admin</div>
           <h2 id="topbarTitle">Dashboard</h2>
@@ -1376,7 +1467,7 @@ footer ul a{padding:7px 0}
           <input id="topSearch" type="search" placeholder="Search products…" aria-label="Search products">
         </div>
         <button class="btn btn-outline btn-sm" data-view-store>View Store</button>
-        <button class="btn btn-gold btn-sm" data-nav="add">
+        <button class="btn btn-gold btn-sm topbar-add" data-nav="add">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           Add Product</button>
       </div>
@@ -1843,7 +1934,7 @@ function toast(msg){
   $("toastText").textContent = msg;
   $("toast").classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){$("toast").classList.remove("show");}, 3400);
+  toastTimer = setTimeout(function(){$("toast").classList.remove("show");}, 1750);
 }
 
 /* ---------- marquee (below the hero) ---------- */
@@ -2267,6 +2358,33 @@ document.querySelectorAll("#mobileMenu a").forEach(function(a){
   a.addEventListener("click", function(){ closeDrawer(); });
 });
 
+/* ---------- admin mobile drawer ---------- */
+function openAdminDrawer(){
+  $("adminSidebar").classList.add("open");
+  $("adminBackdrop").classList.add("open");
+  $("adminBurger").setAttribute("aria-expanded","true");
+  document.body.style.overflow = "hidden";
+  $("adminDrawerClose").focus({preventScroll:true});
+}
+function closeAdminDrawer(returnFocus){
+  if(!$("adminSidebar").classList.contains("open")) return;
+  $("adminSidebar").classList.remove("open");
+  $("adminBackdrop").classList.remove("open");
+  $("adminBurger").setAttribute("aria-expanded","false");
+  document.body.style.overflow = "";
+  if(returnFocus) $("adminBurger").focus({preventScroll:true});
+}
+$("adminBurger").addEventListener("click", openAdminDrawer);
+$("adminDrawerClose").addEventListener("click", function(){ closeAdminDrawer(true); });
+$("adminBackdrop").addEventListener("click", function(){ closeAdminDrawer(true); });
+document.querySelectorAll("#adminSidebar button").forEach(function(b){
+  if(b.id === "adminDrawerClose") return;
+  b.addEventListener("click", function(){ closeAdminDrawer(); });
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeAdminDrawer(true);
+});
+
 /* ---------- admin navigation ---------- */
 var NAV_TITLES = {dashboard:"Dashboard",products:"Products",add:"Add Product",
   categories:"Categories",enquiries:"Enquiries",settings:"Store Settings"};
@@ -2309,7 +2427,7 @@ $("fillDemo").addEventListener("click", function(){
   $("loginUser").value = "admin";
   $("loginPass").value = "chamunda123";
   $("loginErr").classList.remove("show");
-  toast("Demo details filled — now sign in");
+  toast("Demo details filled");
 });
 $("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
@@ -2320,7 +2438,7 @@ $("loginForm").addEventListener("submit", function(e){
     $("loginPane").style.display = "none";
     $("dashPane").style.display = "grid";
     goNav("dashboard");
-    toast("Welcome back — you are in the store dashboard");
+    toast("Welcome back");
   } else {
     $("loginErr").classList.add("show");
   }
@@ -2332,7 +2450,7 @@ $("logoutBtn").addEventListener("click", function(){
   $("loginPass").value = "";
   setPassVisible(false);
   showStore();
-  toast("You have been logged out");
+  toast("Logged out");
 });
 
 /* ---------- product form ---------- */
@@ -2376,7 +2494,7 @@ $("photoUpload").addEventListener("change", function(e){
   reader.onload = function(){
     selectedImg = reader.result;
     renderPhotoPick(); updatePreview();
-    toast("Photo added — see it in the preview");
+    toast("Photo added");
   };
   reader.readAsDataURL(file);
 });
@@ -2465,9 +2583,9 @@ function saveProduct(asDraft){
   renderCollections();
   resetForm();
   goNav("products");
-  toast(asDraft ? "“" + name + "” saved as a draft (hidden)"
-    : "“" + name + "” " + (wasEditing ? "updated" : "published") +
-      (data.live ? " — now live on the storefront" : " — saved hidden"));
+  toast(asDraft ? "Draft saved"
+    : wasEditing ? "Product updated"
+    : data.live ? "Product added" : "Product saved");
 }
 $("productForm").addEventListener("submit", function(e){ e.preventDefault(); saveProduct(false); });
 $("draftBtn").addEventListener("click", function(){ saveProduct(true); });
@@ -2539,8 +2657,7 @@ function bindRowActions(){
       var p = products.find(function(x){return x.id===parseInt(b.getAttribute("data-toggle"),10);});
       p.live = !p.live;
       renderCollections(); renderAdmin();
-      toast(p.live ? "“"+p.name+"” is now live on the storefront"
-                   : "“"+p.name+"” is hidden from customers");
+      toast(p.live ? "Product published" : "Product hidden");
     };
   });
   document.querySelectorAll("[data-del]").forEach(function(b){
@@ -2556,7 +2673,7 @@ function bindRowActions(){
       deleteArmId = null;
       if(editingId===id) resetForm();
       renderCollections(); renderAdmin();
-      toast("“"+p.name+"” has been deleted");
+      toast("Product deleted");
     };
   });
 }
@@ -2651,19 +2768,19 @@ document.querySelectorAll("#filterChips button").forEach(function(b){
 });
 $("addCategoryBtn").addEventListener("click", function(){
   var name = $("newCategory").value.trim();
-  if(!name){ toast("Please type a category name first"); return; }
-  if(CATEGORIES.indexOf(name) > -1){ toast("That category already exists"); return; }
+  if(!name){ toast("Enter category name"); return; }
+  if(CATEGORIES.indexOf(name) > -1){ toast("Category already exists"); return; }
   CATEGORIES.push(name);
   $("newCategory").value = "";
   renderCategoryOptions(); renderCollections(); renderAdmin();
-  toast("Category “" + name + "” added");
+  toast("Category added");
 });
 $("settingsForm").addEventListener("submit", function(e){
   e.preventDefault();
   defaultPriceMode = $("sDefaultPrice").value;
   $("storeAddress").textContent = $("sAddress").value.trim() || "Varachha Road, Surat, Gujarat";
   $("storePhone").textContent = $("sPhone").value.trim() || "+91 75758 29363";
-  toast("Store settings saved");
+  toast("Settings saved");
 });
 
 /* ---------- enquiry chat (English / Hindi) ---------- */
