@@ -337,26 +337,112 @@ section{padding:64px 0}
 
 /* ---------- visit ---------- */
 #visit{background:linear-gradient(180deg,var(--bg),#fff)}
-.visit-grid{display:grid;gap:22px}
-.visit-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
-.visit-card h3{font-size:23px;color:var(--maroon);margin-bottom:18px}
-.info-row{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.visit-grid{display:grid;gap:22px;align-items:stretch}
+.visit-card{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px;
+  display:flex;flex-direction:column;height:100%;
+}
+.visit-card h3{font-size:25px;color:var(--maroon);margin-bottom:20px}
+.visit-card .info-row{flex:1 0 auto}
+.info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:center}
 .info-row:last-of-type{border-bottom:0}
-.info-row .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}
+.info-row .ic{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:var(--bg2);display:grid;place-items:center}
 .info-row .ic svg{width:20px;height:20px;stroke:var(--maroon)}
 .info-row b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
 .info-row span{font-weight:600;font-size:15.5px;overflow-wrap:anywhere}
-.visit-actions{display:grid;gap:12px;margin-top:22px}
-.visit-actions .btn{width:100%}
+.visit-actions{display:grid;gap:12px;margin-top:auto;padding-top:24px}
+.visit-actions .btn{width:100%;min-height:56px}
 .cta-band{
   background:linear-gradient(135deg,var(--maroon2),var(--maroon) 55%,#4d0b16);
-  border-radius:28px;padding:42px 30px;text-align:center;color:#fff;position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  border-radius:24px;padding:26px 24px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;height:100%;
 }
 .cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 50% -10%,rgba(217,169,78,.4),transparent 65%)}
-.cta-band h3{position:relative;font-size:clamp(27px,6.4vw,38px);color:#fff;max-width:18ch}
-.cta-band p{position:relative;color:#f3ddba;font-weight:500;max-width:44ch}
-.cta-band .btn{position:relative;margin-top:8px}
+.cta-band>*{position:relative;z-index:1}
+.cta-band h3{font-size:clamp(24px,5vw,29px);color:#fff}
+.cta-band p{color:#f3ddba;font-weight:500;max-width:50ch;font-size:14.5px;margin-top:-4px;line-height:1.45}
+.cta-band .btn{margin-top:0;min-height:48px;padding:11px 24px}
+
+/* enquiry chat visual (how it works) */
+.chat-demo{
+  width:min(318px,100%);text-align:left;background:#fff;border-radius:26px;overflow:hidden;
+  border:5px solid rgba(255,246,230,.92);
+  box-shadow:0 30px 60px rgba(0,0,0,.38),0 0 0 1px rgba(217,169,78,.35);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+}
+.chat-demo:hover{transform:translateY(-4px);box-shadow:0 38px 70px rgba(0,0,0,.42),0 0 0 1px rgba(217,169,78,.5)}
+.chat-demo:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.demo-head{
+  background:linear-gradient(135deg,var(--maroon2),var(--maroon));color:#fff;
+  padding:9px 14px;display:flex;align-items:center;gap:10px;
+}
+.demo-head .logo-mark{width:25px;height:32px;flex:0 0 25px}
+.demo-head .lm-arch{fill:#fff6e6}
+.demo-head .lm-letter{fill:var(--maroon)}
+.demo-head .lm-dot{fill:#fff6e6}
+.demo-head b{display:block;font-family:"Playfair Display",serif;font-size:15.5px;line-height:1.2;white-space:nowrap}
+.demo-head small{color:#f0d9ae;font-weight:600;font-size:11.5px;display:flex;align-items:center;gap:6px}
+.demo-head small i{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:0 0 7px}
+.demo-try{
+  margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  color:#ffe9bd;font-size:11px;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:999px;white-space:nowrap;
+}
+.demo-body{background:var(--bg);padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.demo-bubble{
+  align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink);
+  border-radius:15px 15px 15px 5px;padding:7px 11px;font-weight:600;font-size:12.5px;line-height:1.4;max-width:90%;
+}
+.demo-bubble.me{
+  align-self:flex-end;background:var(--maroon);border-color:var(--maroon);color:#fff;
+  border-radius:16px 16px 5px 16px;
+}
+.demo-chips{display:flex;flex-wrap:wrap;gap:7px}
+.demo-chips span{
+  min-height:30px;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1.5px solid var(--line);color:var(--maroon);font-weight:700;font-size:12.5px;
+}
+.demo-chips span.picked{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.demo-chips span.picked svg{width:13px;height:13px;stroke:#f0d089}
+.demo-summary{
+  margin-top:2px;background:#fff;border:1.5px dashed var(--gold2);border-radius:14px;
+  padding:8px 12px;display:flex;align-items:center;gap:9px;color:var(--ink);
+}
+.demo-summary .tick{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#e7f6ec;display:grid;place-items:center}
+.demo-summary .tick svg{width:14px;height:14px;stroke:var(--wa)}
+.demo-summary b{display:block;font-size:12.5px;color:var(--maroon);line-height:1.35}
+.demo-summary small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.demo-send{
+  margin-top:1px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--wa);color:#fff;font-weight:800;font-size:13.5px;
+  min-height:42px;padding:10px 14px;border-radius:999px;box-shadow:0 10px 20px rgba(31,170,85,.3);
+}
+.demo-send svg{width:19px;height:19px;flex:0 0 19px}
+.cta-band.in .demo-anim{animation:demoIn .55s var(--ease) both}
+.cta-band.in .demo-anim:nth-child(1){animation-delay:.05s}
+.cta-band.in .demo-anim:nth-child(2){animation-delay:.22s}
+.cta-band.in .demo-anim:nth-child(3){animation-delay:.4s}
+.cta-band.in .demo-anim:nth-child(4){animation-delay:.58s}
+.cta-band.in .demo-anim:nth-child(5){animation-delay:.76s}
+.cta-band.in .demo-anim:nth-child(6){animation-delay:.94s}
+.cta-band.in .demo-anim:nth-child(7){animation-delay:1.12s}
+.cta-band.in .demo-anim:nth-child(8){animation-delay:1.3s}
+@keyframes demoIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.demo-steps{
+  list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(460px,100%);
+}
+.demo-steps li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#f6e3c2;line-height:1.35}
+.demo-steps .n{
+  width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Playfair Display",serif;font-size:13px;font-weight:700;color:#4d0b16;
+  background:linear-gradient(140deg,var(--gold2),var(--gold));box-shadow:0 8px 16px rgba(0,0,0,.25);
+}
+@media (max-width:420px){
+  .visit-card{padding:26px 20px}
+  .cta-band{padding:24px 16px}
+  .demo-try{display:none}
+  .demo-steps{gap:8px}
+  .demo-steps li{font-size:12.5px}
+}
 
 /* ---------- footer ---------- */
 footer{background:#2c0d13;color:#e8d3b8;padding:54px 0 34px}
@@ -501,7 +587,8 @@ footer h4{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var
   .hero-frame{aspect-ratio:4/4.7}
   .cards{grid-template-columns:repeat(3,1fr)}
   .about-grid{grid-template-columns:1.05fr .95fr;gap:56px}
-  .visit-grid{grid-template-columns:1.05fr .95fr;align-items:stretch}
+  .visit-grid{grid-template-columns:1fr 1fr;align-items:stretch}
+  .demo-steps li{flex-direction:row;justify-content:center;text-align:left;gap:8px}
   .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
   section{padding:84px 0}
   .floaters{right:24px}
@@ -696,7 +783,39 @@ footer h4{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var
         </div>
         <div class="cta-band reveal" data-delay="1">
           <h3>Looking for something special?</h3>
-          <p>Tell us the occasion and your budget — we will suggest designs that fit, right on WhatsApp.</p>
+          <p>Enquiry chat ese kaam karta hai — kuch tap me aapki enquiry seedha hamare WhatsApp par.</p>
+          <button type="button" class="chat-demo" data-open-chat aria-label="Enquiry chat ka visual — tap karke asal chat kholein">
+            <span class="demo-head">
+              <span class="logo-mark"><svg viewBox="7 0 50 64" role="img" aria-label="Kalakruti Boutique logo"><path class="lm-arch" d="M32 2.5C36.2 9.6 54 12.8 54 27.5V57a4.5 4.5 0 0 1-4.5 4.5h-35A4.5 4.5 0 0 1 10 57V27.5C10 12.8 27.8 9.6 32 2.5Z"/><path class="lm-ring" d="M32 7.6c3.4 5.8 18.2 8.6 18.2 20.4v26.2a3.3 3.3 0 0 1-3.3 3.3H17.1a3.3 3.3 0 0 1-3.3-3.3V28C13.8 16.2 28.6 13.4 32 7.6Z"/><path class="lm-motif" transform="rotate(16 32 17)" d="M32 11.8c2.5 2.7 3.7 4.6 3.7 6.5a3.7 3.7 0 1 1-7.4 0c0-1.9 1.2-3.8 3.7-6.5Z"/><circle class="lm-dot" cx="32.9" cy="18.6" r="1.15"/><text class="lm-letter" x="32" y="45.5" text-anchor="middle" font-size="27">K</text><path class="lm-border" d="M19.5 50.6Q32 55 44.5 50.6"/><circle class="lm-motif" cx="32" cy="52.9" r="1.3"/></svg></span>
+              <span><b data-cfg="name">Kalakruti Boutique</b><small><i></i>Enquiry assistant</small></span>
+              <span class="demo-try">Tap to try</span>
+            </span>
+            <span class="demo-body">
+              <span class="demo-bubble demo-anim">Namaste! Aap kya dekhna chahte hain?</span>
+              <span class="demo-chips demo-anim">
+                <span class="picked"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Saree</span>
+                <span>Kurti</span>
+                <span>Lehenga</span>
+              </span>
+              <span class="demo-bubble demo-anim">Kis occasion ke liye chahiye?</span>
+              <span class="demo-bubble me demo-anim">Shaadi ke liye</span>
+              <span class="demo-bubble demo-anim">Aapka budget kitna hai?</span>
+              <span class="demo-bubble me demo-anim">₹5,000 – ₹9,999</span>
+              <span class="demo-summary demo-anim">
+                <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><b>Enquiry ready hai</b><small>Saree · Shaadi · ₹5,000 – ₹9,999</small></span>
+              </span>
+              <span class="demo-send demo-anim">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.4-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.5-8.41"/></svg>
+                Send Enquiry on WhatsApp
+              </span>
+            </span>
+          </button>
+          <ol class="demo-steps">
+            <li><span class="n">1</span>Design chuno</li>
+            <li><span class="n">2</span>Budget batao</li>
+            <li><span class="n">3</span>WhatsApp par enquiry bhejo</li>
+          </ol>
           <button class="btn btn-wa" data-open-chat>Start Enquiry Chat <span class="arr">→</span></button>
         </div>
       </div>
